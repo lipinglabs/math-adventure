@@ -629,6 +629,11 @@
     story.appendChild(board.node);
     popIn(board.node);
 
+    // 正确答案（数值）：pair 取算式结果，listen 取目标算式结果，reverse 取目标数字
+    var answerValue = q.type === 'reverse' ? Number(q.target)
+      : (q.type === 'listen' ? valueOf(q.eqs[q.ask || 0]) : valueOf({ a: q.a, b: q.b, op: q.op }));
+    session.setAnswer(answerValue);
+
     var state = { locked: false, busy: false, errors: 0 };
 
     function next() {

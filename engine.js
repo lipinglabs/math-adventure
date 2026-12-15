@@ -753,7 +753,8 @@
     var confirm = null;         // S_CONFIRM 预选高亮
     var queue = null;
     var plannedRefs = [];       // 本组题的全局引用（不改题目对象）
-    var answerHints = [];       // 每题数值答案（near 判定用）
+    var answerHints = [];       // 每题数值答案（near 判定用，由题目数据推断）
+    var answerOverrides = {};   // 关卡在当前题出题时登记的正确答案（数据无 op 字段的题型以这里为准）
     var solvedRefs = [];        // 本关已做对的题引用
     // 分组进度必须从游标继承：persist() 每答一题都会整份回写，
     // 若以空数组起手，会把上一局记录的分组结果抹掉（金星永远判不出来）。
@@ -807,6 +808,18 @@
       if (f.replayUsed || (detail && detail.replayUsed)) return 'needListen';
       if (f.hintUsed || (detail && detail.hintUsed)) return 'needHint';
       return 'concept';
+    }
+
+    /** 第 i 题的正确答案：关卡登记值优先，其次才用数据推断值。
+        L2/L12 等多关用 a-b 出题但题目数据没有 op 字段，推断值会算成 a+b，
+        导致 near 判定与第三次揭示的答案都不对。 */
+    function answerOf(i) {
+      // hasOwnProperty：关卡登记过就一律以登记为准；显式登记 null = 本题没有数值答案
+      if (Object.prototype.hasOwnProperty.call(answerOverrides, i)) {
+        var v = answerOverrides[i];
+        return (v != null && isFinite(Number(v))) ? Number(v) : null;
+      }
+      return answerHints[i];
     }
 
     // B6 near：20 以内整数 |选中−正确|≤1 / 拖拽外接圈 / 同族相邻干扰项；不以耗时判定
@@ -915,8 +928,16 @@
         }
       },
       setLastValue: function (v) { lastValue = v; },
-      // 只读：供验收脚本取本题的期望答案（near 判定用的同一份 hints）
-      hintAt: function (i) { return answerHints[i] == null ? null : answerHints[i]; },
+      // 只读：供验收脚本取本题的期望答案（关卡登记优先，其次数据推断）
+      hintAt: function (i) { var a = answerOf(i == null ? index : i); return a == null ? null : a; },
+      // 关卡在出题时登记本题的正确答案（数值）；只影响 near 判定与第 3 次揭示，不影响判对/判错
+      setAnswer: function (value) {
+        if (value == null || value === '') { answerOverrides[index] = null; return false; }
+        var v = Number(value);
+        if (!isFinite(v)) { answerOverrides[index] = null; return false; }
+        answerOverrides[index] = v;
+        return true;
+      },
 
       // B2 防误触：EVT_TAP → S_CONFIRM 0.4s 单点确认（预选高亮、大目标二次确认）
       tap: function (target) {
@@ -959,7 +980,7 @@
         if (!correct && timerApi.isTimeoutPending()) detail.timeout = true;
         var i = index;
         var f = flagsOf(i);
-        var hint = answerHints[i];
+        var hint = answerOf(i);
 
         // B6 near 判定：显式 detail 优先，否则用 data-value 与数值答案推断（能算才判，安全降级）
         var near = !!detail.near;
@@ -1076,7 +1097,7 @@
       reset: function () {
         index = 0; firstPass = true; wrong = []; attempts = {}; outcomes = {};
         flags = {}; cleanCount = 0; correctCount = 0;
-        shownPendingAdvance = false; confirm = null;
+        shownPendingAdvance = false; confirm = null; answerOverrides = {};
       }
     };
     lastSession = api;

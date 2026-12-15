@@ -461,6 +461,7 @@
 
   function buildLane(q, story, tray, state, correct, wrong) {
     var answer = q.a + q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var lane = el('div', 'l24-lane');
     var cat = el('div', 'l24-cat l24-cat--start');

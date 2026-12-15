@@ -373,6 +373,7 @@
     if (!q) return;
 
     var answer = q.a + q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     // 题目越简单，实物越大；总数 5 时收到 60px 保证 390 宽不出界
     var size = answer <= 2 ? 96 : answer === 3 ? 84 : answer === 4 ? 70 : 56;
 

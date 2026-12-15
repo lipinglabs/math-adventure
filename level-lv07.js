@@ -538,6 +538,7 @@
 
   function buildCountQuestion(q, story, tray, state, correct, wrong) {
     var answer = 10 + q.ones + q.add;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var view = bench({ ones: q.ones, capacity: q.ones + q.add, cube: 34 });
     story.appendChild(view.node);
@@ -624,6 +625,7 @@
 
   function buildSolveQuestion(q, story, tray, state, correct, wrong) {
     var answer = q.a + q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     // 横式 13 + 4 = ▢
     var eq = el('div', 'l7-eq');

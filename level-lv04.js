@@ -422,6 +422,7 @@
 
   function buildCountQuestion(q, story, tray, state, correct, wrong) {
     var answer = 10 + q.ones;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var box = el('div', 'l4-count');
     var frame = makeFrame({ cell: 36 });
@@ -489,6 +490,7 @@
 
   function buildPickQuestion(q, story, tray, state, correct, wrong) {
     var answer = q.target;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var options = Engine.quiz.shuffle(q.options.slice());
 
     var list = el('div', 'l4-options');

@@ -466,6 +466,7 @@
     var need = 10 - q.inFrame;
     var left = q.outside - need;
     var answer = 10 + left;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     state.answerValue = answer;          // 第三次放行时用于「The answer is N.」与高亮
     var options = Engine.quiz.shuffle(q.options.slice());
     var shown = false;
@@ -539,6 +540,7 @@
     var need = 10 - q.inFrame;
     var left = q.outside - need;
     var answer = 10 + left;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     state.answerValue = answer;          // 第三次放行时用于「The answer is N.」与高亮
     var options = Engine.quiz.shuffle(q.options.slice());
     var shown = false;

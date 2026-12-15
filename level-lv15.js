@@ -491,6 +491,7 @@
 
   function buildTap(q, story, tray, state, correct, wrong) {
     var answer = valueOf(q.a, q.b, q.op);
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var row = el('div', 'l15-eq');
     row.appendChild(el('span', 'l15-tile', String(q.a)));
@@ -633,6 +634,7 @@
 
   function buildBlocks(q, story, tray, state, correct, wrong) {
     var answer = 10 + q.ones;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var board = el('div', 'l15-board');
     var leftCol = el('div', 'l15-col l15-col--single');

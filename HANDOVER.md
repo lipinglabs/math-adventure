@@ -472,6 +472,10 @@ node tools/cdp-shot.mjs .shots/map.png 390 844
   三处必截断的等待（2600 / 5200 / 2600 ms 对应 3.58 / 5.50 / 4.73 秒语音）全部消除；② L22 `buildWrong()` 补 `is-in`
   —— `.l22-vrow` 默认 `opacity:0`，缺类导致三张竖式卡"有字但全透明"，同时卡片内边距 6→10px、skew 位移 13→10px 防个位列出界；
   ③ L36 语音前缀 `l36/` → `lv36/`，此前 12 条语音全 404、`play()` 抛 `NotSupportedError` 被 `saySeq` 静默吞掉；
+- **near/揭示答案来源（2026-12-16，v63）**：`numericAnswerOf()` 对无 `op` 的题目默认按 `a+b`，
+  但 L2/L10/L11/L12/L19/L20/L21/L26 等按 `a−b` 出题 —— near 判定拿错数当参照、第 3 次揭示
+  念出错误的和。现加 `session.setAnswer(value)`：各关在校验出题时登记正确答案，`near` 与
+  `flowShown` 的答案/高亮优先用登记值，数据推断作兜底；符号/句子/配对题登记 `null` 以抑制误报。
 - **全对不给金星（2026-12-15，v62）**：旧游标残留 `roundClean:false`。`createSession` 在规划队列前
   就从 `levelCursor` 读出 `roundClean`，上一局答错中途退出后，该值留在本地游标里；下次进关
   （`planQuestionQueue` 丢弃游标 / 清游标后）session 仍以 `false` 起算，于是整关全对也判银星

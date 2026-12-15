@@ -527,6 +527,9 @@
     var q = queue[session.index];
     if (!q) return;
 
+    // 符号题 / 句子题没有数值答案：清掉推断值，避免第 3 次揭示念出无关数字
+    if (q.type === 'sign' || q.type === 'sentence') session.setAnswer(null);
+
     root.innerHTML = '';
     renderId += 1;
     var wrap = el('div', 'lv');
@@ -728,6 +731,7 @@
 
   function buildNumberQuestion(q, story, tray, state, correct, wrong) {
     var answer = q.op === '+' ? q.a + q.b : q.a - q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var orchard = buildOrchard(story);
 
     var nodes = [];

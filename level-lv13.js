@@ -593,6 +593,7 @@
   function buildEquation(q, story, tray, state, correct, wrong) {
     var isAdd = q.type === 'add';
     var answer = isAdd ? q.a + q.b : q.a - q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var refs = eqRow(q.a, isAdd ? '+' : '\u2212', q.b);
     story.appendChild(refs.node);
     popIn(refs.node);
@@ -625,6 +626,7 @@
 
   function buildPic(q, story, tray, state, correct, wrong) {
     var answer = 10 + q.ones;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var pic = el('div', 'l13-pic');
     var frame = tenFrame(30, 10);

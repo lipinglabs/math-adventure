@@ -669,6 +669,7 @@
 
   function buildFillQuestion(q, story, tray, state, correct, wrong) {
     var answer = 10 + q.ones;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var board = el('div', 'l6-board l6-board--single');
     board.appendChild(picCard(q.ones, { cell: 40, dot: 22, cols: 3 }));

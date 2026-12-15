@@ -622,6 +622,7 @@
 
   function buildDragQuestion(q, story, tray, state, correct, wrong) {
     var answer = 10 + q.ones + q.add;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     // 托盘先占好位：拖完车才出现数字键，若此时才撑高托盘，车库会被顶上去
     tray.classList.add('lv-tray--reserved');
@@ -794,6 +795,8 @@
   }
 
   function buildPickQuestion(q, story, tray, state, correct, wrong) {
+    // 本题是配对卡片（十位+个位），不是数值答案：清掉 a+b 的推断值
+    session.setAnswer(null);
     var board = el('div', 'l8-opts');
     story.appendChild(board);
 
@@ -835,6 +838,7 @@
 
   function buildTouchQuestion(q, story, tray, state, correct, wrong) {
     var answer = q.a + q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
 
     var eq = el('div', 'l8-eq');
     eq.appendChild(el('span', 'l8-eq-tile', String(q.a)));

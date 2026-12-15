@@ -464,6 +464,7 @@
 
   function buildTap(q, story, tray, state, correct, wrong) {
     var answer = q.a - q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var box = el('div', 'l26-eq');
     box.appendChild(el('span', 'l26-tile', String(q.a)));
     box.appendChild(el('span', 'l26-op', '−'));

@@ -613,6 +613,7 @@
     popIn(b.node);
 
     var answer = q.a - q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var options = Engine.quiz.shuffle(q.options.slice());
 
     function paint() {
@@ -715,6 +716,7 @@
     popIn(wrap);
 
     var answer = q.a - q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var options = Engine.quiz.shuffle(q.options.slice());
     var left = q.b;
     var cleared = 0;            // 已经真正飞走的只数（不能只看 left：先落地的那只会提前触发）

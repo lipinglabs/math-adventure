@@ -501,6 +501,7 @@
 
   function buildShop(q, story, tray, state, correct, wrong) {
     var answer = q.a + q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var scene = el('div', 'l23-scene');
     scene.appendChild(goodsCard(q.items[0], q.a).node);
     scene.appendChild(el('span', 'l23-plus', '+'));
@@ -547,6 +548,7 @@
 
   function buildReceipt(q, story, tray, state, correct, wrong) {
     var answer = q.a + q.b;
+    session.setAnswer(answer);   // 登记正确答案：near 判定与第 3 次揭示用
     var board = el('div', 'l23-board');
     var slip = receipt([{ item: q.items[0], price: q.a }, { item: q.items[1], price: q.b }], { blank: true });
     board.appendChild(slip.node);
