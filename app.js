@@ -727,6 +727,12 @@
       return;
     }
 
+    // 中途退出不接续：每次真正挂载关卡前丢掉上一局残留的游标。
+    // 否则上一局答错留下的 roundClean:false / solved / planned 会被带进新一局，
+    // 表现为「全部答对却只给银星」或进度点错位（L1 不走队列规划，尤其依赖这里）。
+    var W = global.Wellbeing;
+    if (W && W.store && W.store.clearCursor) W.store.clearCursor(level.id);
+
     currentModule = mod.mount(stage, buildContext(level));
 
     // 乘除段：一关的槽数由引擎定（首玩 6 / 重玩 8 / 综合关恒 8），

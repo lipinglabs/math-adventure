@@ -762,8 +762,10 @@
     var groupResults = cursor0.groupResults || {};
     var levelGroupIndex = null; // 由 planQueue 决定：本局对应第几个分组
     // 整关一轮的「干净」标记：本轮内出现过任何一次真答错 / 展示答案，就再也拿不到金星。
-    // 必须随游标持久化，否则「做一半退出、回来做完」会把之前的错题洗白。
-    var roundClean = cursor0.roundClean !== false;
+    // 中途退出不接续（v59）后每次进关都是全新一局，**绝不能从旧游标继承**：
+    // 上一局若答错过，游标里留着 roundClean:false；旧代码在这里读出 false，
+    // 导致下一次完整答对仍被判成银星（实测 L1 复现）。
+    var roundClean = true;
     var roundTotal = 10;        // 本关总题数，由 planQueue 回填
     var lastValue = null;       // 最近一次选项点击 data-value（near 判定用）
 
@@ -1149,7 +1151,7 @@
        旧行为会按 cursor.solved 只出剩余题，孩子看到的是「10 个进度点却只做 4 题」，
        且上一局的对错会带进新一局。这里直接丢弃游标，保证每次进关都是完整一局；
        重玩按钮（ctx.restart）同样走这个入口，行为一致。 */
-    if (cursor.solved && cursor.solved.length) {
+    if (cursor && (cursor.solved && cursor.solved.length || cursor.nextQIndex || cursor.roundClean === false)) {
       if (W.store.clearCursor) W.store.clearCursor(levelId);
       cursor = {};
     }
@@ -1271,7 +1273,8 @@
       groupsDone: freshRound ? [] : (cursor.groupsDone || []).slice(),
       groupResults: freshRound ? {} : (cursor.groupResults || {}),
       solved: solved.slice(), total: queue.length, planned: queueRefs.slice(),
-      roundClean: freshRound ? true : (cursor.roundClean !== false),
+      // 每次进关都是全新一局：初始必为干净，旧游标的 roundClean:false 不得带进来
+      roundClean: true,
       roundTotal: n
     });
 

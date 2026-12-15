@@ -472,6 +472,11 @@ node tools/cdp-shot.mjs .shots/map.png 390 844
   三处必截断的等待（2600 / 5200 / 2600 ms 对应 3.58 / 5.50 / 4.73 秒语音）全部消除；② L22 `buildWrong()` 补 `is-in`
   —— `.l22-vrow` 默认 `opacity:0`，缺类导致三张竖式卡"有字但全透明"，同时卡片内边距 6→10px、skew 位移 13→10px 防个位列出界；
   ③ L36 语音前缀 `l36/` → `lv36/`，此前 12 条语音全 404、`play()` 抛 `NotSupportedError` 被 `saySeq` 静默吞掉；
+- **全对不给金星（2026-12-15，v62）**：旧游标残留 `roundClean:false`。`createSession` 在规划队列前
+  就从 `levelCursor` 读出 `roundClean`，上一局答错中途退出后，该值留在本地游标里；下次进关
+  （`planQuestionQueue` 丢弃游标 / 清游标后）session 仍以 `false` 起算，于是整关全对也判银星
+  （L1 不经过队列规划，直接复现）。修复：挂载前 `mountLevel` 清掉该关游标；`createSession`
+  恒以 `roundClean = true` 起；`planQuestionQueue` 初始写盘也恒为 `true` 并丢弃任意遗留游标。
 - **语音叠音/错位（2026-11-24，v61）**：v60 的懒加载让音频起播可能晚 0.5–2s，而结束兜底仍按
   「调用时刻 + duration」计时，于是兜底早于真实结束触发，下一句立刻起播、下一幕动画也抢跑，
   听感是语音叠在一起且与画面错开。现改为 `playing` 事件后按「剩余时长 + 1.5s」起兜底，
